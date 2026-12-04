@@ -25,6 +25,11 @@ public class UrlShortenerController {
     private final UrlShortenerService urlShortenerService;
     private final RateLimitService rateLimitService;
 
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("OK");
+    }
+
     @PostMapping("/shorten")
     public ResponseEntity<?> shortenUrl(
             @Valid @RequestBody ShortenUrlRequest request,
